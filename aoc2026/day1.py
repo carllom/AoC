@@ -1,9 +1,7 @@
-from collections import defaultdict
+from collections import Counter
 from math import prod
 
-grp = defaultdict(int)
-for val in list(open('day1-1.data', encoding='utf-8').read().splitlines()):
-    grp[val] += 1
+grp = Counter(open('day1-1.data', encoding='utf-8').read().splitlines())
 
 sgrp = list(map(lambda v: v[0], sorted(grp.items(), key=lambda k: k[1], reverse=True)))
 
