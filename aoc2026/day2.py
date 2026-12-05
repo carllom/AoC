@@ -1,17 +1,13 @@
 from collections import Counter
-input = list(open('day2-1.data', encoding='utf-8').read())
+from itertools import pairwise
+input = open('day2-1.data', encoding='utf-8').read()
 
 
 def mod_dist(row, col):
     return ('roygbv'.index(col) - 'roygbv'.index(row) - 1) % 6 + 1
 
 
-last = 'r'
-tot = 0
-for c in input:
-    tot += mod_dist(last, c)
-    last = c
-print('Day2-1:', tot)
+print('Day2-1:', sum(mod_dist(a, b) for a, b in pairwise('r' + input)))
 
 cc = dict(Counter(input))  # runs of same color gives best distance
 last = 'r'

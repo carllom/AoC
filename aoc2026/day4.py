@@ -2,13 +2,11 @@ from collections import Counter, defaultdict
 data = Counter(open('day4-1.data', encoding='utf-8').read().splitlines())
 
 
-def slots(barc):
-    result = dict()
-    for i, c in enumerate(barc):
+def slots(bar):
+    result = defaultdict(list)
+    for i, c in enumerate(bar):
         if c == '?':
-            continue
-        if c not in result:
-            result[c] = []
+            continue  # matches any color
         result[c].append(i)
     return result
 
@@ -23,24 +21,13 @@ def fits(ind, plen):
     return True
 
 
-tot = 0
-for barcode, count in data.items():
-    ind = slots(barcode)
-    for l in range(1, len(barcode)+1):
+def dobar(bar):
+    ind = slots(bar)
+    for l in range(1, len(bar)+1):
         if fits(ind, l):
-            tot += count * l
-            break
+            return l
+    return 0
 
-print('Day4-1:', tot)
 
-bigbar = open('day4-1.data', encoding='utf-8').read().replace('\n', '')
-ind = defaultdict(list)
-for i, c in enumerate(bigbar):
-    if c == '?':
-        continue  # matches any color
-    ind[c].append(i)
-
-for l in range(1, len(bigbar)):
-    if fits(ind, l):
-        print('Day4-2:', l)
-        break
+print('Day4-1:', sum(data[bar] * dobar(bar) for bar in data))
+print('Day4-2:', dobar(open('day4-1.data', encoding='utf-8').read().replace('\n', '')))
